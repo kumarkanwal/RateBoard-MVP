@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JB Brokers – Admin Panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <template id="__bundler_thumbnail" data-bg-color="#0f5132">
+    <svg viewBox="0 0 480 860" xmlns="http://www.w3.org/2000/svg">
+      <!-- Header -->
+      <rect width="480" height="860" fill="#eef1ee"/>
+      <rect width="480" height="110" fill="#0f5132"/>
+      <!-- Logo square -->
+      <rect x="20" y="18" width="54" height="54" rx="9" fill="#0a3b24" stroke="#f3a712" stroke-width="1.5"/>
+      <text x="47" y="52" font-family="sans-serif" font-weight="800" font-size="22" fill="#f3a712" text-anchor="middle">JB</text>
+      <!-- Biz name -->
+      <text x="84" y="40" font-family="sans-serif" font-weight="700" font-size="18" fill="white">JB Brokers</text>
+      <text x="84" y="56" font-family="sans-serif" font-size="10" fill="rgba(255,255,255,0.7)">Pulses · Grains · Commodity Broker</text>
+      <!-- Admin pill -->
+      <rect x="20" y="82" width="90" height="18" rx="9" fill="#f3a712"/>
+      <text x="65" y="95" font-family="sans-serif" font-weight="700" font-size="9" fill="#0a3b24" text-anchor="middle">⬛ ADMIN PANEL</text>
+      <!-- Caution stripe -->
+      <rect y="110" width="480" height="7" fill="#f3a712"/>
+      <!-- Nav tabs -->
+      <rect y="117" width="480" height="46" fill="white"/>
+      <rect x="0" y="157" width="240" height="3" fill="#0f5132"/>
+      <text x="120" y="144" font-family="sans-serif" font-weight="600" font-size="13" fill="#0f5132" text-anchor="middle">Products</text>
+      <text x="360" y="144" font-family="sans-serif" font-weight="600" font-size="13" fill="#6b7280" text-anchor="middle">Settings</text>
+      <!-- View pref card -->
+      <rect x="14" y="172" width="452" height="60" rx="10" fill="white" stroke="#dde3dd"/>
+      <text x="28" y="192" font-family="sans-serif" font-weight="700" font-size="11" fill="#0f5132">📱 CLIENT VIEW</text>
+      <rect x="28" y="200" width="206" height="22" rx="6" fill="#0f5132"/>
+      <rect x="238" y="200" width="206" height="22" rx="6" fill="#eef1ee"/>
+      <text x="131" y="215" font-family="sans-serif" font-weight="600" font-size="11" fill="white" text-anchor="middle">Card Grid</text>
+      <text x="341" y="215" font-family="sans-serif" font-weight="600" font-size="11" fill="#6b7280" text-anchor="middle">List View</text>
+      <!-- Products header -->
+      <text x="28" y="256" font-family="sans-serif" font-weight="700" font-size="14" fill="#0f5132">Products</text>
+      <rect x="340" y="242" width="126" height="28" rx="7" fill="#f3a712"/>
+      <text x="403" y="260" font-family="sans-serif" font-weight="700" font-size="12" fill="#0a3b24" text-anchor="middle">+ Add Product</text>
+      <!-- Product rows -->
+      <rect x="14" y="275" width="452" height="52" rx="10" fill="white" stroke="#dde3dd"/>
+      <text x="28" y="296" font-family="sans-serif" font-weight="700" font-size="13" fill="#1a1a1a">Masoor Crimson</text>
+      <text x="28" y="314" font-family="sans-serif" font-size="11" fill="#6b7280">مسور کرمسن</text>
+      <text x="380" y="296" font-family="sans-serif" font-weight="700" font-size="13" fill="#0f5132" text-anchor="middle">Rs 11,800</text>
+      <rect x="14" y="333" width="452" height="52" rx="10" fill="white" stroke="#dde3dd"/>
+      <text x="28" y="354" font-family="sans-serif" font-weight="700" font-size="13" fill="#1a1a1a">Moth Nipper</text>
+      <text x="380" y="354" font-family="sans-serif" font-weight="700" font-size="13" fill="#0f5132" text-anchor="middle">Rs 9,200</text>
+      <rect x="14" y="391" width="452" height="52" rx="10" fill="white" stroke="#dde3dd"/>
+      <text x="28" y="412" font-family="sans-serif" font-weight="700" font-size="13" fill="#1a1a1a">Maash SQ</text>
+      <text x="380" y="412" font-family="sans-serif" font-weight="700" font-size="13" fill="#0f5132" text-anchor="middle">Rs 14,500</text>
+      <rect x="14" y="449" width="452" height="52" rx="10" fill="white" stroke="#dde3dd"/>
+      <text x="28" y="470" font-family="sans-serif" font-weight="700" font-size="13" fill="#1a1a1a">Maash SSQ</text>
+      <text x="380" y="470" font-family="sans-serif" font-weight="700" font-size="13" fill="#0f5132" text-anchor="middle">Rs 15,200</text>
+      <rect x="14" y="507" width="452" height="52" rx="10" fill="white" stroke="#dde3dd"/>
+      <text x="28" y="528" font-family="sans-serif" font-weight="700" font-size="13" fill="#1a1a1a">Desi Russia</text>
+      <text x="380" y="528" font-family="sans-serif" font-weight="700" font-size="13" fill="#0f5132" text-anchor="middle">Rs 8,600</text>
+      <!-- Footer -->
+      <rect y="800" width="480" height="60" fill="#0a3b24"/>
+      <text x="240" y="822" font-family="sans-serif" font-size="11" fill="rgba(255,255,255,0.5)" text-anchor="middle">Powered by</text>
+      <text x="240" y="842" font-family="sans-serif" font-weight="700" font-size="14" fill="#f3a712" text-anchor="middle">Innoventix360</text>
+    </svg>
+  </template>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:        #0f5132;
+      --green-dk:     #0a3b24;
+      --green-md:     #166a40;
+      --gold:         #f3a712;
+      --gold-dk:      #c98a0a;
+      --white:        #ffffff;
+      --bg:           #eef1ee;
+      --card:         #ffffff;
+      --border:       #dde3dd;
+      --text:         #1a1a1a;
+      --muted:        #6b7280;
+      --danger:       #dc2626;
+      --danger-bg:    #fee2e2;
+      --on-green:     #22c55e;
+      --off:          #c9d0cb;
+      --font-en:      'Noto Sans', system-ui, sans-serif;
+      --font-ur:      'Noto Nastaliq Urdu', serif;
+    }
+
+    html, body {
+      font-family: var(--font-en);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+    }
+
+    /* ── HEADER ───────────────────────────────────────── */
+    .header {
+      background: var(--green);
+      padding: 14px 16px 10px;
+    }
+
+    .header-row1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-sq {
+      width: 46px;
+      height: 46px;
+      background: var(--green-dk);
+      border: 1.5px solid rgba(243,167,18,0.35);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--gold);
+      flex-shrink: 0;
+      letter-spacing: -0.5px;
+    }
+
+    .biz-name {
+      color: #fff;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .biz-tag {
+      color: rgba(255,255,255,0.72);
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    .header-urdu {
+      font-family: var(--font-ur);
+      color: var(--gold);
+      font-size: 19px;
+      line-height: 1.3;
+      text-align: right;
+    }
+
+    .admin-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--gold);
+      color: var(--green-dk);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 3px 9px 3px 7px;
+      border-radius: 20px;
+      margin-top: 8px;
+    }
+
+    /* ── CAUTION STRIPE ───────────────────────────────── */
+    .caution {
+      height: 7px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--gold)    0px,  var(--gold)    8px,
+        #111          8px, #111          16px
+      );
+    }
+
+    /* ── NAV TABS ─────────────────────────────────────── */
+    .nav {
+      display: flex;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-tab {
+      flex: 1;
+      padding: 13px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2.5px solid transparent;
+      transition: color .18s, border-color .18s;
+      user-select: none;
+    }
+
+    .nav-tab.active {
+      color: var(--green);
+      border-bottom-color: var(--green);
+    }
+
+    .nav-tab svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    /* ── SECTIONS ─────────────────────────────────────── */
+    .section {
+      display: none;
+      padding: 14px 14px 28px;
+      flex: 1;
+    }
+    .section.active { display: block; }
+
+    /* ── VIEW PREF CARD ───────────────────────────────── */
+    .vpref-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+
+    .vpref-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 9px;
+    }
+
+    .vpref-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .vpref-hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .view-toggle {
+      display: flex;
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .vt-btn {
+      flex: 1;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      font-family: var(--font-en);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 8px 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background .2s, color .2s;
+    }
+
+    .vt-btn.active { background: var(--green); color: #fff; }
+    .vt-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    /* ── PRODUCTS HEADER ──────────────────────────────── */
+    .prod-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .prod-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .prod-count {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .add-btn {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--gold);
+      color: var(--green-dk);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 13px;
+      font-family: var(--font-en);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .15s;
+      white-space: nowrap;
+    }
+
+    .add-btn:hover { background: var(--gold-dk); color: #fff; }
+    .add-btn svg { width: 15px; height: 15px; }
+
+    /* ── INLINE ADD FORM ──────────────────────────────── */
+    .add-form {
+      background: var(--card);
+      border: 1.5px solid var(--gold);
+      border-radius: 11px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .add-form.open { display: block; }
+
+    .form-hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .form-hd-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .form-close {
+      width: 26px;
+      height: 26px;
+      border: none;
+      background: var(--bg);
+      border-radius: 6px;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-close svg { width: 14px; height: 14px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .fg { display: flex; flex-direction: column; gap: 4px; }
+    .fg.full { grid-column: 1 / -1; }
+
+    .fl {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .fi {
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 9px 10px;
+      font-family: var(--font-en);
+      font-size: 13px;
+      color: var(--text);
+      background: var(--white);
+      outline: none;
+      transition: border-color .15s;
+      width: 100%;
+    }
+
+    .fi:focus { border-color: var(--green); }
+
+    .fi.urdu {
+      font-family: var(--font-ur);
+      text-align: right;
+      direction: rtl;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-submit {
+      flex: 1;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 10px;
+      font-family: var(--font-en);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .15s;
+    }
+
+    .btn-submit:hover { background: var(--green-dk); }
+
+    .btn-cancel {
+      background: var(--bg);
+      color: var(--muted);
+      border: none;
+      border-radius: 7px;
+      padding: 10px 14px;
+      font-family: var(--font-en);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ── PRODUCT LIST ─────────────────────────────────── */
+    .prod-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .prod-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: opacity .2s;
+    }
+
+    .prod-row.inactive { opacity: 0.5; }
+
+    .prod-info { flex: 1; min-width: 0; }
+
+    .prod-en {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .prod-ur {
+      font-family: var(--font-ur);
+      font-size: 12.5px;
+      color: var(--muted);
+      direction: rtl;
+      text-align: right;
+      line-height: 1.6;
+      margin-top: 1px;
+    }
+
+    .prod-pricing {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .prod-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--green);
+      white-space: nowrap;
+    }
+
+    .prod-unit {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .prod-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    /* Toggle */
+    .tog {
+      position: relative;
+      display: inline-block;
+      width: 38px;
+      height: 22px;
+      cursor: pointer;
+    }
+
+    .tog input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .tog-track {
+      position: absolute;
+      inset: 0;
+      background: var(--off);
+      border-radius: 22px;
+      transition: background .2s;
+    }
+
+    .tog-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+      transition: transform .2s;
+    }
+
+    .tog input:checked + .tog-track { background: var(--on-green); }
+    .tog input:checked + .tog-track .tog-thumb { transform: translateX(16px); }
+
+    /* Delete */
+    .del-btn {
+      width: 30px;
+      height: 30px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .15s;
+    }
+
+    .del-btn:hover { background: #fca5a5; }
+    .del-btn svg { width: 14px; height: 14px; }
+
+    /* Empty state */
+    .empty {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+    }
+
+    .empty-icon {
+      font-size: 38px;
+      margin-bottom: 8px;
+    }
+
+    .empty-txt { font-size: 14px; }
+
+    /* ── SETTINGS ─────────────────────────────────────── */
+    .settings-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 15px 14px;
+      margin-bottom: 12px;
+    }
+
+    .scard-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .scard-title svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    .sf {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .sf:last-of-type { margin-bottom: 0; }
+
+    .sl {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .sl svg { width: 12px; height: 12px; flex-shrink: 0; }
+
+    .si {
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 10px 12px;
+      font-family: var(--font-en);
+      font-size: 14px;
+      color: var(--text);
+      background: var(--white);
+      outline: none;
+      transition: border-color .15s;
+      width: 100%;
+    }
+
+    .si:focus { border-color: var(--green); }
+
+    .save-btn {
+      width: 100%;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 13px;
+      font-family: var(--font-en);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 14px;
+      transition: background .15s;
+    }
+
+    .save-btn:hover { background: var(--green-dk); }
+
+    /* ── FOOTER ───────────────────────────────────────── */
+    .footer {
+      background: var(--green-dk);
+      padding: 18px 16px;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    .footer-by {
+      font-size: 12px;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 3px;
+    }
+
+    .footer-brand {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .footer-link {
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .footer-link:hover { text-decoration: underline; }
+
+    .footer-ph {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      margin-top: 4px;
+    }
+
+    /* ── TOAST ────────────────────────────────────────── */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(60px);
+      background: var(--green-dk);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-family: var(--font-en);
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 200;
+      white-space: nowrap;
+      pointer-events: none;
+      transition: transform .3s cubic-bezier(.34,1.56,.64,1), opacity .3s;
+      opacity: 0;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ── HEADER ── -->
+  <header class="header">
+    <div class="header-row1">
+      <div class="header-left">
+        <div class="logo-sq">JB</div>
+        <div>
+          <div class="biz-name">JB Brokers</div>
+          <div class="biz-tag">Pulses · Grains · Commodity Broker</div>
+        </div>
+      </div>
+      <div class="header-urdu">جے بی بروکرز</div>
+    </div>
+    <div class="admin-pill">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+      Admin Panel
+    </div>
+  </header>
+
+  <!-- ── CAUTION STRIPE ── -->
+  <div class="caution"></div>
+
+  <!-- ── NAV TABS ── -->
+  <nav class="nav">
+    <div class="nav-tab active" data-tab="products" onclick="switchTab('products')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+      </svg>
+      Products
+    </div>
+    <div class="nav-tab" data-tab="settings" onclick="switchTab('settings')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+      Settings
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════
+       PRODUCTS SECTION
+  ════════════════════════════════════ -->
+  <section class="section active" id="section-products">
+
+    <!-- View Preference -->
+    <div class="vpref-card">
+      <div class="vpref-top">
+        <span class="vpref-label">📱 Client View</span>
+        <span class="vpref-hint">Controls client rate board layout</span>
+      </div>
+      <div class="view-toggle">
+        <button class="vt-btn active" id="vt-grid" onclick="setViewPref('grid')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          Card Grid
+        </button>
+        <button class="vt-btn" id="vt-list" onclick="setViewPref('list')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/>
+            <line x1="9" y1="18" x2="20" y2="18"/>
+            <circle cx="4" cy="6" r="1.5" fill="currentColor" stroke="none"/>
+            <circle cx="4" cy="12" r="1.5" fill="currentColor" stroke="none"/>
+            <circle cx="4" cy="18" r="1.5" fill="currentColor" stroke="none"/>
+          </svg>
+          List View
+        </button>
+      </div>
+    </div>
+
+    <!-- Products Header -->
+    <div class="prod-header">
+      <div>
+        <div class="prod-title">Products</div>
+        <div class="prod-count" id="prodCount"></div>
+      </div>
+      <button class="add-btn" id="addToggleBtn" onclick="toggleAddForm()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        Add Product
+      </button>
+    </div>
+
+    <!-- Inline Add Form -->
+    <div class="add-form" id="addForm">
+      <div class="form-hd">
+        <span class="form-hd-title">New Product</span>
+        <button class="form-close" onclick="toggleAddForm()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="form-grid">
+        <div class="fg full">
+          <label class="fl" for="newName">English Name</label>
+          <input class="fi" id="newName" type="text" placeholder="e.g. Masoor Crimson" autocomplete="off">
+        </div>
+        <div class="fg full">
+          <label class="fl" for="newUrdu">Urdu Name</label>
+          <input class="fi urdu" id="newUrdu" type="text" placeholder="مثال: مسور کرمسن" dir="rtl" autocomplete="off">
+        </div>
+        <div class="fg">
+          <label class="fl" for="newPrice">Price (Rs)</label>
+          <input class="fi" id="newPrice" type="number" placeholder="11800" min="0">
+        </div>
+        <div class="fg">
+          <label class="fl" for="newUnit">Unit</label>
+          <input class="fi" id="newUnit" type="text" placeholder="per 40 kg">
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn-submit" onclick="addProduct()">Add Product</button>
+        <button class="btn-cancel" onclick="toggleAddForm()">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Product List -->
+    <div class="prod-list" id="prodList"></div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════
+       SETTINGS SECTION
+  ════════════════════════════════════ -->
+  <section class="section" id="section-settings">
+
+    <div class="settings-card">
+      <div class="scard-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.4a2 2 0 0 1 1.99-2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.08 6.08l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 16.92z"/>
+        </svg>
+        Contact Information
+      </div>
+
+      <div class="sf">
+        <label class="sl" for="sWa">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+          </svg>
+          WhatsApp Number
+        </label>
+        <input class="si" id="sWa" type="tel" placeholder="0305 3505722">
+      </div>
+
+      <div class="sf">
+        <label class="sl" for="sPh">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.4a2 2 0 0 1 1.99-2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.08 6.08l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 16.92z"/>
+          </svg>
+          Phone Number
+        </label>
+        <input class="si" id="sPh" type="tel" placeholder="0305 3505722">
+      </div>
+
+      <div class="sf">
+        <label class="sl" for="sEm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+          Email Address
+        </label>
+        <input class="si" id="sEm" type="email" placeholder="JBBrokers223@gmail.com">
+      </div>
+
+      <div class="sf">
+        <label class="sl" for="sAd">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          Address
+        </label>
+        <input class="si" id="sAd" type="text" placeholder="Mohammadi Trade Tower, Karachi">
+      </div>
+
+      <button class="save-btn" onclick="saveSettings()">Save Settings</button>
+    </div>
+
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="footer-by">Powered by</div>
+    <div class="footer-brand">Innoventix360</div>
+    <a href="https://innoventix360.com" class="footer-link" target="_blank" rel="noopener">innoventix360.com</a>
+    <div class="footer-ph">+92 300 0000000</div>
+  </footer>
+
+</div><!-- /.wrap -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+  /* ─── STATE ─────────────────────────────────────── */
+  const DEFAULT_PRODUCTS = [
+    { id:1,  name:'Masoor Crimson',       urdu:'مسور کرمسن',         price:11800, unit:'per 40 kg', active:true },
+    { id:2,  name:'Moth Nipper',          urdu:'موٹھ نیپر',           price:9200,  unit:'per 40 kg', active:true },
+    { id:3,  name:'Maash SQ',             urdu:'ماش ایس کیو',          price:14500, unit:'per 40 kg', active:true },
+    { id:4,  name:'Maash SSQ',            urdu:'ماش ڈبل ایس کیو',     price:15200, unit:'per 40 kg', active:true },
+    { id:5,  name:'Desi Russia',          urdu:'دیسی روس',             price:8600,  unit:'per 40 kg', active:true },
+    { id:6,  name:'Desi No.1 Russia',     urdu:'دیسی نمبرا روس',      price:9100,  unit:'per 40 kg', active:true },
+    { id:7,  name:'Yellow Peas Canada',   urdu:'یلو پیز کینیڈا',      price:7400,  unit:'per 40 kg', active:true },
+    { id:8,  name:'Yellow Peas Russia',   urdu:'یلو پیز روس',          price:7050,  unit:'per 40 kg', active:true },
+    { id:9,  name:'Tanzania Moong',       urdu:'تنزانیہ موگ',          price:10800, unit:'per 40 kg', active:true },
+    { id:10, name:'Argentina Green Moong',urdu:'ارجنٹینا گرین موگ',   price:12300, unit:'per 40 kg', active:true },
+    { id:11, name:'Desi Tanzania',        urdu:'دیسی تنزانیہ',         price:8900,  unit:'per 40 kg', active:true },
+  ];
+
+  const DEFAULT_SETTINGS = {
+    whatsapp: '0305 3505722',
+    phone:    '0305 3505722',
+    email:    'JBBrokers223@gmail.com',
+    address:  'Mohammadi Trade Tower, Karachi'
+  };
+
+  let products  = JSON.parse(localStorage.getItem('jb_products'))  || DEFAULT_PRODUCTS;
+  let settings  = JSON.parse(localStorage.getItem('jb_settings'))  || DEFAULT_SETTINGS;
+  let viewPref  = localStorage.getItem('jb_viewPref') || 'grid';
+  let nextId    = Math.max(0, ...products.map(p => p.id)) + 1;
+  let formOpen  = false;
+
+  /* ─── PERSIST ───────────────────────────────────── */
+  function persist() {
+    localStorage.setItem('jb_products', JSON.stringify(products));
+    localStorage.setItem('jb_settings', JSON.stringify(settings));
+  }
+
+  /* ─── TOAST ─────────────────────────────────────── */
+  let toastTimer;
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+  }
+
+  /* ─── TAB SWITCHING ──────────────────────────────── */
+  function switchTab(tab) {
+    document.querySelectorAll('.nav-tab').forEach(t =>
+      t.classList.toggle('active', t.dataset.tab === tab));
+    document.querySelectorAll('.section').forEach(s =>
+      s.classList.toggle('active', s.id === 'section-' + tab));
+  }
+
+  /* ─── VIEW PREFERENCE ────────────────────────────── */
+  function setViewPref(pref) {
+    viewPref = pref;
+    localStorage.setItem('jb_viewPref', pref);
+    document.getElementById('vt-grid').classList.toggle('active', pref === 'grid');
+    document.getElementById('vt-list').classList.toggle('active', pref === 'list');
+    toast(pref === 'grid' ? '✓ Client view → Card Grid' : '✓ Client view → List View');
+  }
+
+  /* ─── ADD FORM ───────────────────────────────────── */
+  function toggleAddForm() {
+    formOpen = !formOpen;
+    document.getElementById('addForm').classList.toggle('open', formOpen);
+    if (formOpen) {
+      document.getElementById('newName').focus();
+    } else {
+      ['newName','newUrdu','newPrice','newUnit'].forEach(id =>
+        document.getElementById(id).value = '');
+    }
+  }
+
+  function addProduct() {
+    const name  = document.getElementById('newName').value.trim();
+    const urdu  = document.getElementById('newUrdu').value.trim();
+    const price = parseInt(document.getElementById('newPrice').value, 10);
+    const unit  = document.getElementById('newUnit').value.trim() || 'per 40 kg';
+
+    if (!name)           { toast('⚠ Enter a product name');   return; }
+    if (!price || price < 1) { toast('⚠ Enter a valid price'); return; }
+
+    products.push({ id: nextId++, name, urdu, price, unit, active: true });
+    persist();
+    renderProducts();
+    toggleAddForm();
+    toast('✓ Product added');
+  }
+
+  /* ─── TOGGLE ACTIVE ──────────────────────────────── */
+  function toggleActive(id) {
+    const p = products.find(x => x.id === id);
+    if (!p) return;
+    p.active = !p.active;
+    persist();
+    const row = document.getElementById('pr-' + id);
+    if (row) row.classList.toggle('inactive', !p.active);
+    toast(p.active ? `✓ ${p.name} – active` : `${p.name} – inactive`);
+  }
+
+  /* ─── DELETE ─────────────────────────────────────── */
+  function deleteProduct(id) {
+    const p = products.find(x => x.id === id);
+    if (!p) return;
+    if (!confirm(`Delete "${p.name}"?`)) return;
+    products = products.filter(x => x.id !== id);
+    persist();
+    renderProducts();
+    toast('Deleted: ' + p.name);
+  }
+
+  /* ─── RENDER PRODUCTS ────────────────────────────── */
+  function h(s) {
+    return String(s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function renderProducts() {
+    const list    = document.getElementById('prodList');
+    const countEl = document.getElementById('prodCount');
+    const active  = products.filter(p => p.active).length;
+    countEl.textContent = `${active} active · ${products.length} total`;
+
+    if (!products.length) {
+      list.innerHTML = `
+        <div class="empty">
+          <div class="empty-icon">📦</div>
+          <div class="empty-txt">No products yet — add one above.</div>
+        </div>`;
+      return;
+    }
+
+    list.innerHTML = products.map(p => `
+      <div class="prod-row ${p.active ? '' : 'inactive'}" id="pr-${p.id}">
+        <div class="prod-info">
+          <div class="prod-en">${h(p.name)}</div>
+          ${p.urdu ? `<div class="prod-ur">${h(p.urdu)}</div>` : ''}
+        </div>
+        <div class="prod-pricing">
+          <div class="prod-price">Rs ${Number(p.price).toLocaleString()}</div>
+          <div class="prod-unit">${h(p.unit)}</div>
+        </div>
+        <div class="prod-controls">
+          <label class="tog" title="${p.active ? 'Active' : 'Inactive'}">
+            <input type="checkbox" ${p.active ? 'checked' : ''}
+              onchange="toggleActive(${p.id})">
+            <div class="tog-track">
+              <div class="tog-thumb"></div>
+            </div>
+          </label>
+          <button class="del-btn" onclick="deleteProduct(${p.id})" title="Delete">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+              <path d="M10 11v6M14 11v6"/>
+              <path d="M9 6V4h6v2"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  /* ─── SETTINGS ───────────────────────────────────── */
+  function loadSettings() {
+    document.getElementById('sWa').value = settings.whatsapp || '';
+    document.getElementById('sPh').value = settings.phone    || '';
+    document.getElementById('sEm').value = settings.email    || '';
+    document.getElementById('sAd').value = settings.address  || '';
+  }
+
+  function saveSettings() {
+    settings.whatsapp = document.getElementById('sWa').value.trim();
+    settings.phone    = document.getElementById('sPh').value.trim();
+    settings.email    = document.getElementById('sEm').value.trim();
+    settings.address  = document.getElementById('sAd').value.trim();
+    persist();
+    toast('✓ Settings saved');
+  }
+
+  /* ─── INIT ───────────────────────────────────────── */
+  setViewPref(viewPref);
+  renderProducts();
+  loadSettings();
+</script>
+
+</body>
+</html>
