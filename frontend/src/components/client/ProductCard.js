@@ -7,11 +7,18 @@ import { formatPrice, formatRelativeTime, buildWhatsAppUrl } from '@/lib/utils';
  * Single product card for the card/grid view.
  * Each card shows EN + UR name, price, unit, last updated, WhatsApp CTA.
  *
+ * Accepts both API DB shape (name_en, name_ur, updated_at)
+ * and legacy config shape (nameEn, nameUr, updatedAt).
+ *
  * Props:
- *   product {object} – { id, nameEn, nameUr, price, unit, updatedAt }
+ *   product {object}
  */
 export default function ProductCard({ product }) {
-  const waUrl = buildWhatsAppUrl(BROKER.whatsapp, product.nameEn, UI.whatsappMessage);
+  const nameEn    = product.name_en    ?? product.nameEn;
+  const nameUr    = product.name_ur    ?? product.nameUr;
+  const updatedAt = product.updated_at ?? product.updatedAt;
+
+  const waUrl = buildWhatsAppUrl(BROKER.whatsapp, nameEn, UI.whatsappMessage);
 
   return (
     <div
@@ -21,10 +28,10 @@ export default function ProductCard({ product }) {
       {/* Names */}
       <div>
         <p className="text-[13px] font-bold text-text leading-tight">
-          {product.nameEn}
+          {nameEn}
         </p>
         <p className="font-ur text-[12px] text-muted leading-[1.6] text-right mt-[3px]">
-          {product.nameUr}
+          {nameUr}
         </p>
       </div>
 
@@ -44,7 +51,7 @@ export default function ProductCard({ product }) {
           href={waUrl}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Inquire about ${product.nameEn} on WhatsApp`}
+          aria-label={`Inquire about ${nameEn} on WhatsApp`}
           className="w-[36px] h-[36px] rounded-[7px]
                      bg-[#22c55e]/15 text-[#16a34a]
                      flex items-center justify-center flex-shrink-0
@@ -56,9 +63,9 @@ export default function ProductCard({ product }) {
       </div>
 
       {/* Last updated */}
-      {product.updatedAt && (
+      {updatedAt && (
         <p className="text-[10px] text-muted/70">
-          Updated {formatRelativeTime(product.updatedAt)}
+          Updated {formatRelativeTime(updatedAt)}
         </p>
       )}
     </div>

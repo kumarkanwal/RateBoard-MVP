@@ -7,11 +7,19 @@ import { formatPrice, formatRelativeTime, buildWhatsAppUrl } from '@/lib/utils';
  * Single product row for the list view.
  * Displays EN + UR name, price, unit, last updated, and WhatsApp CTA.
  *
+ * Accepts both API DB shape (name_en, name_ur, updated_at)
+ * and legacy config shape (nameEn, nameUr, updatedAt).
+ *
  * Props:
- *   product {object} – { id, nameEn, nameUr, price, unit, updatedAt }
+ *   product {object}
  */
 export default function ProductRow({ product }) {
-  const waUrl = buildWhatsAppUrl(BROKER.whatsapp, product.nameEn, UI.whatsappMessage);
+  // Normalise field names: DB uses snake_case, config used camelCase
+  const nameEn    = product.name_en    ?? product.nameEn;
+  const nameUr    = product.name_ur    ?? product.nameUr;
+  const updatedAt = product.updated_at ?? product.updatedAt;
+
+  const waUrl = buildWhatsAppUrl(BROKER.whatsapp, nameEn, UI.whatsappMessage);
 
   return (
     <div
@@ -21,14 +29,14 @@ export default function ProductRow({ product }) {
       {/* Product names */}
       <div className="flex-1 min-w-0">
         <p className="text-[14px] font-bold text-text truncate">
-          {product.nameEn}
+          {nameEn}
         </p>
         <p className="font-ur text-[12.5px] text-muted leading-[1.6] mt-[1px] text-right">
-          {product.nameUr}
+          {nameUr}
         </p>
-        {product.updatedAt && (
+        {updatedAt && (
           <p className="text-[10.5px] text-muted/70 mt-[2px]">
-            Updated {formatRelativeTime(product.updatedAt)}
+            Updated {formatRelativeTime(updatedAt)}
           </p>
         )}
       </div>
@@ -46,7 +54,7 @@ export default function ProductRow({ product }) {
         href={waUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Inquire about ${product.nameEn} on WhatsApp`}
+        aria-label={`Inquire about ${nameEn} on WhatsApp`}
         className="flex-shrink-0 w-[36px] h-[36px] rounded-[8px]
                    bg-[#22c55e]/15 text-[#16a34a]
                    flex items-center justify-center

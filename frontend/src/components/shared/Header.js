@@ -1,61 +1,67 @@
 import { BROKER } from '@/data/config';
 
 /**
- * Shared header used on both client rate board and admin panel.
- * Displays logo, business name, tagline, Urdu name, and optionally
- * a phone number or an "Admin Panel" badge.
+ * Shared header used on client rate board and admin panel.
  *
  * Props:
- *   showPhone  {boolean} – show phone number row (client side)
- *   adminBadge {boolean} – show "Admin Panel" gold badge (admin side)
+ *   broker     {object|null} – live broker data from API; falls back to config.js
+ *   showPhone  {boolean}     – show phone link (client side)
+ *   adminBadge {boolean}     – show "Admin Panel" badge (admin side)
  */
-export default function Header({ showPhone = false, adminBadge = false }) {
+export default function Header({ broker = null, showPhone = false, adminBadge = false }) {
+  // Prefer live API data; fall back to config constants
+  const name     = broker?.name      ?? BROKER.name;
+  const nameUr   = broker?.name_ur   ?? BROKER.nameUr;
+  const tagline  = broker?.tagline   ?? BROKER.tagline;
+  const phone    = broker?.phone     ?? BROKER.phone;
+  const initials = broker?.name
+    ? broker.name.split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase()
+    : BROKER.initials;
+
   return (
     <header className="bg-green w-full">
       <div className="px-4 pt-[14px] pb-[10px]">
 
-        {/* Row 1: logo + name  ·  Urdu name */}
+        {/* Row 1: logo square + EN name  ·  Urdu name */}
         <div className="flex items-center justify-between">
 
-          {/* Left: logo square + EN name */}
           <div className="flex items-center gap-[10px]">
             <div
               className="w-[46px] h-[46px] rounded-[9px] flex items-center justify-center
                          flex-shrink-0 text-[19px] font-extrabold text-gold
                          bg-green-dark border border-gold/35"
             >
-              {BROKER.initials}
+              {initials}
             </div>
             <div>
               <div className="text-white text-[20px] font-bold leading-tight">
-                {BROKER.name}
+                {name}
               </div>
               <div className="text-white/[0.72] text-[11px] mt-[2px]">
-                {BROKER.tagline}
+                {tagline}
               </div>
             </div>
           </div>
 
-          {/* Right: Urdu name */}
           <div className="font-ur text-gold text-[19px] leading-[1.3] text-right">
-            {BROKER.nameUr}
+            {nameUr}
           </div>
         </div>
 
-        {/* Row 2: phone (client only) */}
-        {showPhone && (
+        {/* Row 2: phone link (client) */}
+        {showPhone && phone && (
           <a
-            href={`tel:${BROKER.phone}`}
+            href={`tel:${phone}`}
             className="flex items-center gap-[6px] mt-[9px] text-white/80 text-[12px]
                        hover:text-white transition-colors w-fit"
-            aria-label={`Call ${BROKER.phone}`}
+            aria-label={`Call ${phone}`}
           >
             <PhoneIcon />
-            {BROKER.phone}
+            {phone}
           </a>
         )}
 
-        {/* Row 2: admin badge (admin only) */}
+        {/* Row 2: admin badge */}
         {adminBadge && (
           <div
             className="inline-flex items-center gap-[5px] mt-[8px]

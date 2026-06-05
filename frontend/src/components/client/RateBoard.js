@@ -2,12 +2,8 @@
 
 import { useState, useEffect } from 'react';
 
-import {
-  SAMPLE_PRODUCTS,
-  SAMPLE_MARKET_STATUS,
-  VIEW_MODES,
-  UI,
-} from '@/data/config';
+import { VIEW_MODES, UI }  from '@/data/config';
+import { useProducts }     from '@/hooks/useProducts';
 
 import Header           from '@/components/shared/Header';
 import Footer           from '@/components/shared/Footer';
@@ -20,17 +16,16 @@ import ProductCard      from '@/components/client/ProductCard';
  * Main client rate board component.
  * Renders the full public rate board for a given broker slug.
  *
- * Phase 2: data is static from config.js.
- * Phase 3: will fetch from API using the slug prop.
+ * Data flow:
+ *   slug → useProducts hook → Express API → Supabase
  *
  * Props:
  *   slug {string} – broker slug from the URL (e.g. "jb-brokers")
  */
 export default function RateBoard({ slug }) {
-  // ── View mode (list | card) persisted in localStorage ─────
+  // ── View mode persisted in localStorage ───────────────────
   const [view, setView] = useState(VIEW_MODES.default);
 
-  // Rehydrate from localStorage on first render
   useEffect(() => {
     try {
       const saved = localStorage.getItem(VIEW_MODES.storageKey);
@@ -38,7 +33,7 @@ export default function RateBoard({ slug }) {
         setView(saved);
       }
     } catch {
-      // localStorage unavailable (private mode etc.) — use default
+      // localStorage unavailable — use default
     }
   }, []);
 
@@ -51,23 +46,29 @@ export default function RateBoard({ slug }) {
     }
   }
 
-  // ── Data (Phase 2: static) ────────────────────────────────
-  const products     = SAMPLE_PRODUCTS.filter((p) => p.isActive);
-  const marketStatus = SAMPLE_MARKET_STATUS;
+  // ── Live data from API ────────────────────────────────────
+  const { broker, products, marketStatus, loading, error } = useProducts(slug);
+
+  // ── Normalise market status for MarketStatusBar ───────────
+  // Falls back to "open" defaults so the UI never crashes on missing data.
+  const status = {
+    isOpen:    marketStatus?.is_open    ?? true,
+    message:   marketStatus?.message    ?? 'Market is open. Rates updated daily.',
+    messageUr: marketStatus?.message_ur ?? 'مارکیٹ کھلی ہے۔',
+  };
 
   // ── Render ────────────────────────────────────────────────
   return (
     <div className="flex flex-col min-h-screen bg-green">
-      {/* Centred content column */}
       <div
         className="w-full mx-auto flex flex-col flex-1
                    max-w-[480px] sm:max-w-[540px] md:max-w-[640px]
                    bg-bg shadow-lg"
       >
         {/* Header */}
-        <Header showPhone />
+        <Header showPhone broker={broker} />
 
-        {/* Gold caution stripe — matches admin design */}
+        {/* Gold caution stripe */}
         <div
           className="h-[7px] w-full flex-shrink-0"
           style={{
@@ -79,9 +80,9 @@ export default function RateBoard({ slug }) {
 
         {/* Market status bar */}
         <MarketStatusBar
-          isOpen={marketStatus.isOpen}
-          message={marketStatus.message}
-          messageUr={marketStatus.messageUr}
+          isOpen={status.isOpen}
+          message={status.message}
+          messageUr={status.messageUr}
         />
 
         {/* Board body */}
@@ -92,19 +93,28 @@ export default function RateBoard({ slug }) {
             <div>
               <h1 className="text-[15px] font-bold text-green">Live Rates</h1>
               <p className="text-[11px] text-muted mt-[1px]">
-                {products.length} product{products.length !== 1 ? 's' : ''}
+                {loading
+                  ? 'Loading…'
+                  : `${products.length} product${products.length !== 1 ? 's' : ''}`}
               </p>
             </div>
             <ViewToggle view={view} onChange={handleViewChange} />
           </div>
 
+          {/* Loading skeleton */}
+          {loading && <LoadingSkeleton />}
+
+          {/* Error state */}
+          {!loading && error && <ErrorState message={error} />}
+
+          {/* Empty state */}
+          {!loading && !error && products.length === 0 && <EmptyState />}
+
           {/* Product list or card grid */}
-          {products.length === 0 ? (
-            <EmptyState />
-          ) : view === VIEW_MODES.list ? (
-            <ListView products={products} />
-          ) : (
-            <CardGrid products={products} />
+          {!loading && !error && products.length > 0 && (
+            view === VIEW_MODES.list
+              ? <ListView  products={products} />
+              : <CardGrid  products={products} />
           )}
         </main>
 
@@ -133,6 +143,42 @@ function CardGrid({ products }) {
       {products.map((product) => (
         <ProductCard key={product.id} product={product} />
       ))}
+    </div>
+  );
+}
+
+function LoadingSkeleton() {
+  return (
+    <div className="flex flex-col gap-[7px]" aria-busy="true" aria-label="Loading products">
+      {Array.from({ length: 5 }).map((_, i) => (
+        <div
+          key={i}
+          className="bg-card border border-border rounded-[11px] px-[13px] py-[11px]
+                     flex items-center gap-[10px] animate-pulse"
+        >
+          <div className="flex-1 space-y-[6px]">
+            <div className="h-[14px] bg-border rounded w-3/5" />
+            <div className="h-[11px] bg-border rounded w-2/5" />
+          </div>
+          <div className="text-right space-y-[4px]">
+            <div className="h-[14px] bg-border rounded w-[70px]" />
+            <div className="h-[10px] bg-border rounded w-[50px]" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ErrorState({ message }) {
+  return (
+    <div
+      role="alert"
+      className="flex flex-col items-center justify-center py-[36px] px-4 text-center"
+    >
+      <div className="text-[38px] mb-[8px]" aria-hidden="true">⚠️</div>
+      <p className="text-[14px] text-danger font-semibold">Something went wrong</p>
+      <p className="text-[12px] text-muted mt-[4px]">{message}</p>
     </div>
   );
 }
