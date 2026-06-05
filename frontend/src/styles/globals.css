@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    @apply font-en bg-bg text-text min-h-screen;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Prevent any horizontal scroll on every viewport */
+  body {
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  /* Urdu text: right-to-left, Nastaliq script */
+  .font-ur {
+    font-family: 'Noto Nastaliq Urdu', serif;
+  }
+
+  .text-ur {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    direction: rtl;
+    text-align: right;
+  }
+}
