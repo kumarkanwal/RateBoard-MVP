@@ -31,16 +31,11 @@ async function getBrokerBySlug(req, res, next) {
  */
 async function updateBrokerSettings(req, res, next) {
   try {
-    const { id }                           = req.params;
-    const { phone, whatsapp, email, address, address_ur } = req.body;
+    const { id } = req.params;
 
-    const updated = await brokerModel.updateSettings(id, {
-      phone,
-      whatsapp,
-      email,
-      address,
-      address_ur,
-    });
+    // The model whitelists the columns it will update, so the full body can be
+    // passed through — this covers contact fields and the announcement fields.
+    const updated = await brokerModel.updateSettings(id, req.body);
 
     res.json({ data: updated });
   } catch (err) {

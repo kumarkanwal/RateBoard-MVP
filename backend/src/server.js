@@ -47,6 +47,7 @@ app.get('/health', (_req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
+app.use('/api/auth',          require('./routes/auth'));
 app.use('/api/brokers',       require('./routes/brokers'));
 app.use('/api/products',      require('./routes/products'));
 app.use('/api/market-status', require('./routes/market'));

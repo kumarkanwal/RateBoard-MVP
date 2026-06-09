@@ -40,6 +40,9 @@ No horizontal scroll on any device. Touch targets minimum 44px.
 - Real-time: Socket.io
 - Hosting: Vercel (frontend) + Railway (backend + DB)
 - No auth library, hardcoded login via .env for MVP
+- Database: Supabase (PostgreSQL)
+- Supabase client: @supabase/supabase-js @supabase/ssr
+- Use Supabase client for all database calls, not raw pg queries
 
 ## Folder Structure
 
@@ -123,7 +126,9 @@ Database: psql -f database/schema.sql
 - Commit message format: feat/fix/chore: short description
 - After every session update ERRORS.md with any mistakes made and how they were fixed
 - After every session update session-notes.md with what was built, what is broken, what is next
-
+- Never use raw SQL queries in the app, always use Supabase client
+- Never expose SUPABASE_SECRET_KEY in frontend code
+- Only NEXT_PUBLIC_ variables are allowed in frontend
 ## Out of Scope for MVP
 Stripe payments, email notifications, push notifications,
 analytics dashboard, multi-user broker accounts,
@@ -175,3 +180,5 @@ Smoke test everything on live URLs.
 
 
 - At the end of every session, without being asked, update ERRORS.md and session-notes.md automatically before closing.
+
+

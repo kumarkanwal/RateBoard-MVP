@@ -13,9 +13,11 @@ const supabase = require('../config/db');
  * @returns {Promise<object|null>}
  */
 async function findBySlug(slug) {
+  // select('*') so newly-migrated columns (e.g. announcement fields) flow
+  // through automatically. The brokers table holds no secret columns.
   const { data, error } = await supabase
     .from('brokers')
-    .select('id, slug, name, name_ur, tagline, tagline_ur, phone, whatsapp, email, address, address_ur, is_active, updated_at')
+    .select('*')
     .eq('slug', slug)
     .eq('is_active', true)
     .single();
@@ -37,7 +39,10 @@ async function findBySlug(slug) {
  * @returns {Promise<object>}
  */
 async function updateSettings(id, fields) {
-  const allowed = ['phone', 'whatsapp', 'email', 'address', 'address_ur'];
+  const allowed = [
+    'phone', 'whatsapp', 'email', 'address', 'address_ur',
+    'announcement', 'announcement_ur', 'announcement_active',
+  ];
   const update  = Object.fromEntries(
     Object.entries(fields).filter(([k]) => allowed.includes(k))
   );

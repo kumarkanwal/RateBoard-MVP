@@ -8,6 +8,7 @@ import { useProducts }     from '@/hooks/useProducts';
 import Header           from '@/components/shared/Header';
 import Footer           from '@/components/shared/Footer';
 import MarketStatusBar  from '@/components/client/MarketStatusBar';
+import AnnouncementBar  from '@/components/client/AnnouncementBar';
 import ViewToggle       from '@/components/client/ViewToggle';
 import ProductRow       from '@/components/client/ProductRow';
 import ProductCard      from '@/components/client/ProductCard';
@@ -65,24 +66,24 @@ export default function RateBoard({ slug }) {
                    max-w-[480px] sm:max-w-[540px] md:max-w-[640px]
                    bg-bg shadow-lg"
       >
-        {/* Header */}
-        <Header showPhone broker={broker} />
+        {/* Header with contact pills */}
+        <Header showContacts broker={broker} />
 
-        {/* Gold caution stripe */}
-        <div
-          className="h-[7px] w-full flex-shrink-0"
-          style={{
-            background:
-              'repeating-linear-gradient(-45deg,#f3a712 0px,#f3a712 8px,#111 8px,#111 16px)',
-          }}
-          aria-hidden="true"
-        />
-
-        {/* Market status bar */}
+        {/* "Today's wholesale rates" status strip */}
         <MarketStatusBar
           isOpen={status.isOpen}
           message={status.message}
           messageUr={status.messageUr}
+        />
+
+        {/* Gold truck-art chevron stripe */}
+        <div
+          className="h-[12px] w-full flex-shrink-0"
+          style={{
+            background:
+              'repeating-linear-gradient(135deg,#f3a712 0px,#f3a712 14px,#0a3b24 14px,#0a3b24 28px)',
+          }}
+          aria-hidden="true"
         />
 
         {/* Board body */}
@@ -91,11 +92,11 @@ export default function RateBoard({ slug }) {
           {/* View toggle row */}
           <div className="flex items-center justify-between gap-3">
             <div>
-              <h1 className="text-[15px] font-bold text-green">Live Rates</h1>
+              <h1 className="text-[15px] font-bold text-green">{UI.todaysRatesTitle}</h1>
               <p className="text-[11px] text-muted mt-[1px]">
                 {loading
                   ? 'Loading…'
-                  : `${products.length} product${products.length !== 1 ? 's' : ''}`}
+                  : `${products.length} ${products.length === 1 ? UI.commodity : UI.commodities}`}
               </p>
             </div>
             <ViewToggle view={view} onChange={handleViewChange} />
@@ -116,10 +117,13 @@ export default function RateBoard({ slug }) {
               ? <ListView  products={products} />
               : <CardGrid  products={products} />
           )}
+
+          {/* Broker announcement banner */}
+          {!loading && !error && <AnnouncementBar broker={broker} />}
         </main>
 
         {/* Footer */}
-        <Footer />
+        <Footer broker={broker} />
       </div>
     </div>
   );

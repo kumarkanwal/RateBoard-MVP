@@ -21,8 +21,8 @@ const BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:3002';
  */
 async function apiFetch(path, opts = {}) {
   const res = await fetch(`${BASE_URL}${path}`, {
-    headers: { 'Content-Type': 'application/json', ...opts.headers },
     ...opts,
+    headers: { 'Content-Type': 'application/json', ...opts.headers },
   });
 
   if (!res.ok) {
@@ -173,4 +173,20 @@ export async function updateBrokerSettings(id, settings, authHeader) {
     body:    JSON.stringify(settings),
   });
   return body.data;
+}
+
+/**
+ * Authenticate admin credentials.
+ * Returns { success: true } or throws on bad credentials.
+ *
+ * @param {string} username
+ * @param {string} password
+ * @returns {Promise<{ success: boolean }>}
+ */
+export async function login(username, password) {
+  const body = await apiFetch('/api/auth/login', {
+    method: 'POST',
+    body:   JSON.stringify({ username, password }),
+  });
+  return body;
 }

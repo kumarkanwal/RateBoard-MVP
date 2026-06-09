@@ -89,9 +89,12 @@ export const CURRENCY = {
 
 // ── Footer ───────────────────────────────────────────────────
 export const FOOTER = {
-  poweredBy:  'Powered by',
-  brand:      'Innoventix360',
-  brandUrl:   'https://innoventix360.com',
+  poweredBy:    'Powered by',
+  brand:        'Innoventix360',
+  brandUrl:     'https://innoventix360.com',
+  disclaimer:   'Indicative wholesale rates · subject to change with market.',
+  disclaimerUr: 'نرخ منڈی کے مطابق تبدیل ہو سکتے ہیں۔',
+  confirmNote:  'Call / WhatsApp {phone} to confirm before deal.',
 };
 
 // ── UI copy ──────────────────────────────────────────────────
@@ -102,6 +105,21 @@ export const UI = {
   emptyProductsUr:   'ابھی کوئی مصنوعات درج نہیں۔',
   marketOpen:        'Market Open',
   marketClosed:      'Market Closed',
+  todaysRates:       "Today's wholesale rates",
+  todaysRatesTitle:  "Today's Rates",
+  commodity:         'commodity',
+  commodities:       'commodities',
+  whatsappAsk:       'Ask',
+  // Labels for the contact pills in the header
+  contactWhatsApp:   'WhatsApp',
+};
+
+// ── Announcement (broker-controlled banner on the client board) ──
+// Live value comes from the broker record (announcement / announcement_ur /
+// announcement_active). These are the WhatsApp-inquiry settings for the banner.
+export const ANNOUNCEMENT = {
+  // WhatsApp message prefix used when a client taps "Ask" on the banner.
+  askMessage: 'Assalam o Alaikum! I want to inquire about:',
 };
 
 // ── View mode ────────────────────────────────────────────────

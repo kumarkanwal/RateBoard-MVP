@@ -31,6 +31,9 @@ create table if not exists brokers (
   email       text,
   address     text,
   address_ur  text,
+  announcement        text,
+  announcement_ur     text,
+  announcement_active boolean not null default false,
   is_active   boolean not null default true,
   created_at  timestamptz not null default now(),
   updated_at  timestamptz not null default now()
