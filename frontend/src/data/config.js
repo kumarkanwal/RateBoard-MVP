@@ -142,3 +142,12 @@ export const PLAN_LIMITS = {
   maxProducts: 50,
   maxAdmins:   1,
 };
+
+// ── PWA / app metadata ───────────────────────────────────────
+export const APP = {
+  name:            'RateBoard — Live Commodity Rates',
+  shortName:       'RateBoard',
+  description:     'Live commodity rate board for Pakistani brokers. Prices update instantly.',
+  themeColor:      BRAND.green,   // status bar / address bar tint
+  backgroundColor: BRAND.green,   // splash background
+};

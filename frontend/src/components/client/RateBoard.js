@@ -9,6 +9,7 @@ import Header           from '@/components/shared/Header';
 import Footer           from '@/components/shared/Footer';
 import MarketStatusBar  from '@/components/client/MarketStatusBar';
 import AnnouncementBar  from '@/components/client/AnnouncementBar';
+import OfflineBanner    from '@/components/client/OfflineBanner';
 import ViewToggle       from '@/components/client/ViewToggle';
 import ProductRow       from '@/components/client/ProductRow';
 import ProductCard      from '@/components/client/ProductCard';
@@ -125,6 +126,9 @@ export default function RateBoard({ slug }) {
         {/* Footer */}
         <Footer broker={broker} />
       </div>
+
+      {/* Connection-lost banner (auto-hides on reconnect) */}
+      <OfflineBanner />
     </div>
   );
 }

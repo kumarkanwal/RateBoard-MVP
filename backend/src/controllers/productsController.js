@@ -1,4 +1,6 @@
 const productModel = require('../models/productModel');
+const { emitToBroker } = require('../socket/emit');
+const { EVENTS } = require('../socket/events');
 
 /**
  * GET /api/products/:brokerId
@@ -56,16 +58,9 @@ async function updateProduct(req, res, next) {
 
     const updated = await productModel.update(id, patch);
 
-    // Emit real-time event so connected clients update immediately (Phase 5)
-    const io = req.app.get('io');
-    if (io && existing.broker_id) {
-      io.to(`board:${existing.broker_id}`).emit('price_update', {
-        productId:  updated.id,
-        brokerId:   updated.broker_id,
-        price:      updated.price,
-        updatedAt:  updated.updated_at,
-      });
-    }
+    // Realtime: one event covers price edits, active toggle, reorder and renames.
+    // Payload is the full row so clients apply it exactly like a REST response.
+    emitToBroker(req, updated.broker_id, EVENTS.PRODUCT_UPDATED, updated);
 
     res.json({ data: updated });
   } catch (err) {
@@ -98,6 +93,9 @@ async function createProduct(req, res, next) {
       sort_order: sort_order ?? 0,
     });
 
+    // Realtime: new product appears on connected client boards immediately.
+    emitToBroker(req, product.broker_id, EVENTS.PRODUCT_ADDED, product);
+
     res.status(201).json({ data: product });
   } catch (err) {
     next(err);
@@ -119,6 +117,13 @@ async function deleteProduct(req, res, next) {
     }
 
     const deleted = await productModel.deactivate(id);
+
+    // Realtime: soft-deleted product disappears from connected client boards.
+    emitToBroker(req, deleted.broker_id, EVENTS.PRODUCT_DELETED, {
+      id: deleted.id,
+      broker_id: deleted.broker_id,
+    });
+
     res.json({ data: deleted });
   } catch (err) {
     next(err);

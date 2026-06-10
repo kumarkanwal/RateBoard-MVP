@@ -1,4 +1,6 @@
 const marketModel = require('../models/marketModel');
+const { emitToBroker } = require('../socket/emit');
+const { EVENTS } = require('../socket/events');
 
 // Default status returned when no DB row exists yet
 const DEFAULT_STATUS = {
@@ -48,17 +50,9 @@ async function updateMarketStatus(req, res, next) {
       message_ur: message_ur || DEFAULT_STATUS.message_ur,
     });
 
-    // Emit real-time event (Phase 5 will subscribe on the client)
-    const io = req.app.get('io');
-    if (io) {
-      io.to(`board:${brokerId}`).emit('market_status_update', {
-        brokerId,
-        isOpen:    updated.is_open,
-        message:   updated.message,
-        messageUr: updated.message_ur,
-        updatedAt: updated.updated_at,
-      });
-    }
+    // Realtime: client status strip updates instantly. Full row keeps the
+    // payload shape identical to GET /api/market-status.
+    emitToBroker(req, brokerId, EVENTS.MARKET_STATUS, updated);
 
     res.json({ data: updated });
   } catch (err) {

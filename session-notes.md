@@ -191,3 +191,136 @@ link), footer. Admin announcement editor renders pre-filled and saves (PUT 200).
 - Announcement edit currently lives on the Products page; could also surface on
   Settings. Admin still uses active-only product fetch (see Session 5 note).
 - "Updated X min ago" line on rows is kept (design omits it; not requested removed).
+
+---
+
+## Session 7 — STAGE 1: verify Phase 4 admin end-to-end (2026-06-09)
+
+Automated verifier added: `backend/scripts/test-stage1.js`. Every admin write goes
+through the REST API (what the admin panel calls) and is verified through the public
+GET endpoints (what the client board reads). Snapshots + restores so the board is
+left clean (11 products, real contacts, market open).
+
+### STAGE 1 REPORT — 18/18 PASS
+- Add product → appears on client board ......................... PASS
+- Add product → Urdu name stored (UTF-8) ....................... PASS
+- Edit price → new price on client board ....................... PASS
+- Active/inactive toggle → inactive hidden, active shown ....... PASS
+- Delete product → disappears from client board ................ PASS
+- Market open/closed toggle → client reflects .................. PASS
+- Market EN message → shows on client .......................... PASS
+- Market UR message → shows on client (UTF-8) .................. PASS
+- Settings (phone/whatsapp/email/address) → on client header ... PASS
+- Drag reorder → client board shows same order (+restore) ...... PASS
+- Auth rejects bad creds (401) / accepts valid ................. PASS
+- price_history trigger logs price changes (verified via pg) ... PASS
+- Live client board UI renders restored state .................. PASS
+
+No fixes required — the Session 5 `apiFetch` Content-Type fix holds; all admin
+actions reflect correctly in the DB and on the client board. Ready for Stage 2.
+
+---
+
+## Session 7 — STAGE 2: Phase 5 realtime (Socket.io) (2026-06-09)
+
+### What Was Built / Fixed
+- **`backend/src/socket/events.js`** (new) — EVENTS names + `ROOM(brokerId)` =
+  `board:<brokerId>`. Single source of truth for the realtime channel.
+- **`backend/src/socket/emit.js`** (new) — `emitToBroker(req, brokerId, event, payload)`
+  centralises the room convention; no-op if io/brokerId missing.
+- **Controllers now emit on every mutation** (payload = full DB row, snake_case,
+  same shape as REST):
+  - createProduct → `product_added`
+  - updateProduct → `product_updated` (covers price / toggle / reorder / rename —
+    replaced the old narrow `price_update`)
+  - deleteProduct → `product_deleted` ({ id, broker_id })
+  - market status → `market_status_update`
+  - broker settings → `broker_updated`
+- **`frontend/src/lib/socket.js`** — singleton client, auto-reconnect, `SOCKET_EVENTS`
+  mirror. Default URL fixed to :5000.
+- **`frontend/src/hooks/useProducts.js`** — joins `board:<broker.id>`, applies events
+  live via `upsertActiveProduct` (insert/replace/sort, drop on inactive/delete),
+  re-joins on `connect`, and **refetches on `reconnect`** to resync missed events.
+
+### Bug fixed
+- **Room mismatch**: client joined `board:<slug>` but controllers emitted to
+  `board:<brokerId>` → events never reached anyone. Standardised on **brokerId**
+  (client now joins by `broker.id`). See ERRORS.md E012.
+
+### STAGE 2 REPORT — socket layer 12/12 + live UI 6/6 = PASS
+Socket client test (`backend/scripts/test-stage2.js`):
+- ADD → product_added propagates (full row, UTF-8) .............. PASS
+- EDIT PRICE → product_updated (new price) ..................... PASS
+- TOGGLE → product_updated (is_active=false) ................... PASS
+- REORDER → product_updated (new sort_order) .................. PASS
+- DELETE → product_deleted (id) ............................... PASS
+- MARKET → market_status_update (EN + UR UTF-8) ............... PASS
+- SETTINGS → broker_updated ................................... PASS
+- Broker rooms isolate events (other room got 0) .............. PASS
+- Board left clean (11/11 products) ........................... PASS
+
+Live browser UI (no refresh), verified in preview:
+- Price edit updates row live (11,800↔99,999) ................. PASS
+- Add appears live / Delete removes live ...................... PASS
+- Market closed reflects live / restores ...................... PASS
+- Broker phone updates header live / restores ................. PASS
+
+Ready for Stage 3.
+
+---
+
+## Session 7 — STAGE 3: Phase 6 polish + deploy prep (2026-06-09)
+
+### What Was Built
+**Offline banner + auto-reconnect**
+- `hooks/useConnection.js` — tracks online state from window online/offline +
+  socket connect/disconnect; starts true (no initial flash).
+- `components/client/OfflineBanner.js` — fixed red banner + spinner, copy from
+  `config.UI.offlineBanner`; auto-hides on reconnect. Wired into RateBoard.
+
+**PWA (installable, no new packages)**
+- `app/manifest.js` — name/icons/standalone/theme, served at /manifest.webmanifest.
+- `public/sw.js` — minimal service worker: app-shell cache, network-first nav,
+  never caches /api or /socket.io (rates stay live).
+- `components/shared/ServiceWorkerRegister.js` — registers /sw.js; added to layout.
+- `public/icon-192.png`, `icon-512.png`, `apple-touch-icon.png` — generated by
+  `frontend/scripts/gen-icons.js` (pure-JS PNG encoder; green + gold placeholder
+  mark, replace with real logo later).
+- `layout.js` — manifest, theme-color, apple-web-app metadata + SW register.
+- `config.js` — new `APP` block (name/short_name/description/theme/bg).
+
+**Deploy prep**
+- `backend/src/server.js` — CORS/Socket.io now allow localhost (dev) **and**
+  `FRONTEND_URL` (prod) via shared `isAllowedOrigin`. Was localhost-only (would
+  have blocked the deployed frontend).
+- `.env.example` (root) refreshed + new `backend/.env.example` and
+  `frontend/.env.example` — accurate to real vars (PORT 5000, DATABASE_URL,
+  FRONTEND_URL; frontend only needs NEXT_PUBLIC_BACKEND_URL).
+
+### STAGE 3 REPORT
+- Offline banner shows on socket disconnect (killed backend) ... PASS
+- Offline banner shows on OS offline event .................... PASS
+- Auto-reconnect → banner hides + data resyncs (restart) ...... PASS
+- PWA: manifest served, linked, valid; SW registered (scope /) . PASS
+- PWA: 192/512/apple icons served (200 image/png) ............. PASS
+- PWA: theme-color + apple-web-app-capable meta present ....... PASS
+- Loading states (board skeleton, admin skeletons, buttons) ... PASS (pre-existing)
+- Empty states (board + admin product list) .................. PASS (pre-existing)
+- Error messages on failed actions (api friendly msgs, toasts,
+  settings banner, ErrorState, error.js/global-error/not-found)  PASS
+- Responsive 375 — no horizontal scroll, pills wrap ........... PASS
+- Responsive 768 / 1280 — no horizontal scroll, centered column  PASS
+- Admin responsive at 375 — no horizontal scroll ............. PASS
+- Production build (`next build`) — compiles, 8 routes, no errs  PASS
+- CORS allows FRONTEND_URL, blocks unknown origin ............. PASS
+- Regression: Stage 1 18/18, Stage 2 12/12 still pass ......... PASS
+
+### NOT done (as instructed)
+- No deployment performed. Everything is prepared: production build is green,
+  CORS is production-ready, env examples documented for Railway (backend) and
+  Vercel (frontend). Next step would be setting env vars on both platforms and
+  running the announcement migration on the prod DB.
+
+### Replace before launch
+- PWA icons are a generated placeholder mark — swap in the real JB logo
+  (`public/icon-192.png` / `icon-512.png` / `apple-touch-icon.png`).

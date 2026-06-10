@@ -2,6 +2,17 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { fetchBroker, fetchProducts, fetchMarketStatus } from '@/lib/api';
+import { getSocket, SOCKET_EVENTS } from '@/lib/socket';
+
+/**
+ * Insert or replace a product in the active list, keeping it sorted by
+ * sort_order. A product that turns inactive (or is deleted) is removed.
+ */
+function upsertActiveProduct(list, product) {
+  const without = list.filter((p) => p.id !== product.id);
+  const next = product.is_active === false ? without : [...without, product];
+  return next.sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
+}
 
 /**
  * Custom hook: fetches broker info, products, and market status
@@ -60,6 +71,44 @@ export function useProducts(slug) {
   useEffect(() => {
     load();
   }, [load]);
+
+  // ── Realtime subscription (Phase 5) ───────────────────────
+  // Joins the broker's room and applies live events with no refetch.
+  // On reconnect, refetches to resync any events missed while offline.
+  useEffect(() => {
+    const brokerId = broker?.id;
+    if (!brokerId) return;
+
+    const s = getSocket();
+    const join = () => s.emit('join_board', brokerId);
+
+    const onAdded   = (p)        => setProducts((prev) => upsertActiveProduct(prev, p));
+    const onUpdated = (p)        => setProducts((prev) => upsertActiveProduct(prev, p));
+    const onDeleted = ({ id })   => setProducts((prev) => prev.filter((p) => p.id !== id));
+    const onMarket  = (status)   => setMarketStatus(status);
+    const onBroker  = (b)        => setBroker(b);
+
+    s.on('connect', join);
+    s.on(SOCKET_EVENTS.PRODUCT_ADDED,   onAdded);
+    s.on(SOCKET_EVENTS.PRODUCT_UPDATED, onUpdated);
+    s.on(SOCKET_EVENTS.PRODUCT_DELETED, onDeleted);
+    s.on(SOCKET_EVENTS.MARKET_STATUS,   onMarket);
+    s.on(SOCKET_EVENTS.BROKER_UPDATED,  onBroker);
+    s.io.on('reconnect', load);          // resync after dropped connection
+
+    if (s.connected) join();
+    else s.connect();                    // 'connect' fires → join
+
+    return () => {
+      s.off('connect', join);
+      s.off(SOCKET_EVENTS.PRODUCT_ADDED,   onAdded);
+      s.off(SOCKET_EVENTS.PRODUCT_UPDATED, onUpdated);
+      s.off(SOCKET_EVENTS.PRODUCT_DELETED, onDeleted);
+      s.off(SOCKET_EVENTS.MARKET_STATUS,   onMarket);
+      s.off(SOCKET_EVENTS.BROKER_UPDATED,  onBroker);
+      s.io.off('reconnect', load);
+    };
+  }, [broker?.id, load]);
 
   return {
     broker,

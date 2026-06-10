@@ -1,4 +1,6 @@
 const brokerModel = require('../models/brokerModel');
+const { emitToBroker } = require('../socket/emit');
+const { EVENTS } = require('../socket/events');
 
 /**
  * GET /api/brokers/:slug
@@ -36,6 +38,9 @@ async function updateBrokerSettings(req, res, next) {
     // The model whitelists the columns it will update, so the full body can be
     // passed through — this covers contact fields and the announcement fields.
     const updated = await brokerModel.updateSettings(id, req.body);
+
+    // Realtime: header contacts + announcement banner update on client boards.
+    emitToBroker(req, id, EVENTS.BROKER_UPDATED, updated);
 
     res.json({ data: updated });
   } catch (err) {

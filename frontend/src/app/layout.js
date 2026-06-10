@@ -1,8 +1,27 @@
 import '../styles/globals.css';
+import { APP } from '@/data/config';
+import ServiceWorkerRegister from '@/components/shared/ServiceWorkerRegister';
 
 export const metadata = {
-  title:       'RateBoard — Live Commodity Rates',
-  description: 'Live commodity rate board for Pakistani brokers.',
+  title:       APP.name,
+  description: APP.description,
+  manifest:    '/manifest.webmanifest',
+  appleWebApp: {
+    capable:        true,
+    statusBarStyle: 'black-translucent',
+    title:          APP.shortName,
+  },
+  icons: {
+    icon:  '/icon-192.png',
+    apple: '/apple-touch-icon.png',
+  },
+};
+
+export const viewport = {
+  themeColor: APP.themeColor,
+  width:      'device-width',
+  initialScale: 1,
+  maximumScale: 5,
 };
 
 export default function RootLayout({ children }) {
@@ -17,7 +36,10 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        {children}
+        <ServiceWorkerRegister />
+      </body>
     </html>
   );
 }

@@ -13,30 +13,25 @@ validateEnv();
 const app        = express();
 const httpServer = http.createServer(app);
 
+// Allow no-origin (curl / server-to-server), any localhost (dev), and the
+// deployed frontend (FRONTEND_URL, set on Railway for the Vercel domain).
+const FRONTEND_URL = process.env.FRONTEND_URL;
+function isAllowedOrigin(origin, callback) {
+  if (!origin || origin.startsWith('http://localhost') || origin === FRONTEND_URL) {
+    return callback(null, true);
+  }
+  return callback(new Error('Not allowed by CORS'));
+}
+
 const io = new Server(httpServer, {
-cors: {
-  origin: function(origin, callback) {
-    if (!origin || origin.startsWith('http://localhost')) {
-      callback(null, true);
-    } else {
-      callback(new Error('Not allowed by CORS'));
-    }
+  cors: {
+    origin: isAllowedOrigin,
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
   },
-  methods: ['GET', 'POST', 'PUT', 'DELETE'],
-},
 });
 
 // ── Global middleware ────────────────────────────────────────
-app.use(cors({
-  origin: function(origin, callback) {
-    if (!origin || origin.startsWith('http://localhost')) {
-      callback(null, true);
-    } else {
-      callback(new Error('Not allowed by CORS'));
-    }
-  },
-  credentials: true
-}));
+app.use(cors({ origin: isAllowedOrigin, credentials: true }));
 app.use(express.json());
 
 // Make io available to all controllers via req.app.get('io')
